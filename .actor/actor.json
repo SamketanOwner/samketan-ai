@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "samketan-company-lead-deduplicator",
+  "title": "Samketan AI Company Lead Deduplicator",
+  "description": "Remove repeated company names from a prospect batch and exclude companies already present in a previous list.",
+  "version": "0.1",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json"
+}
