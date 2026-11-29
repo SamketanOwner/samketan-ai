@@ -1,0 +1,31 @@
+{
+  "title": "Company lists",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "leads": {
+      "title": "New prospects",
+      "description": "Array of objects with a nonempty company string. Additional fields are preserved.",
+      "type": "array",
+      "editor": "json",
+      "prefill": [
+        {
+          "company": "Example Tools"
+        },
+        {
+          "company": "Example Tools."
+        }
+      ]
+    },
+    "existing": {
+      "title": "Previously seen companies",
+      "description": "Optional array of company objects from earlier batches.",
+      "type": "array",
+      "editor": "json",
+      "default": []
+    }
+  },
+  "required": [
+    "leads"
+  ]
+}

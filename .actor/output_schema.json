@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Unique companies",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Deduplicated leads",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
