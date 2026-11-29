@@ -1054,15 +1054,14 @@ if run_pipeline:
                     raw_leads, sources = agent_gemini_scout_grounded(
                         region, target_client, my_product, our_product, num_leads,
                         gemini_key, seed_places=places_results)
+                    if not sources:
+                        raise RuntimeError("No live grounding sources returned. Lead discovery stopped; no guessed contacts will be exported.")
                     st.session_state.pipeline_results["gemini_raw"] = raw_leads
                     st.session_state.pipeline_results["scout_sources"] = sources
                     st.session_state.pipeline_results["scout_mode"] = "grounded"
                     parsed_leads = parse_leads_table_grounded(raw_leads)
                 else:
-                    raw_leads, model_used = agent_gemini_scout(region, target_client, my_product, our_product, num_leads)
-                    st.session_state.pipeline_results["gemini_raw"] = raw_leads
-                    st.session_state.pipeline_results["scout_mode"] = "ungrounded"
-                    parsed_leads = parse_leads_table(raw_leads)
+                    raise RuntimeError("Live search grounding is required for lead discovery. Enable live grounding and install google-genai; ungrounded leads are disabled.")
 
                 fresh_leads, duplicate_leads = dedupe_leads(parsed_leads, previous_leads_records)
                 st.session_state.pipeline_results["duplicates_skipped"] = len(duplicate_leads)
@@ -1152,12 +1151,12 @@ if run_pipeline:
 if "gemini_raw" in st.session_state.pipeline_results:
 
     # PHASE 1 — LEADS TABLE
-    show_phase_header("", "&#128269;", "Phase 1: Scout — Lead Discovery", "Real businesses matching your target profile")
+    show_phase_header("", "&#128269;", "Phase 1: Scout — Lead Discovery", "Candidate businesses matching your target profile; verify before use")
 
     scout_mode = st.session_state.pipeline_results.get("scout_mode", "ungrounded")
     if scout_mode == "grounded":
         st.markdown(
-            '<div class="hunter-success">✅ Live Search Grounding was ON — these leads came from a real Google Search, not from memory.</div>',
+            '<div class="hunter-success">Live search returned sources. Candidate companies, named contacts and source-to-claim matches still require independent verification.</div>',
             unsafe_allow_html=True,
         )
     else:
